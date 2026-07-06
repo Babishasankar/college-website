@@ -27,33 +27,6 @@ padding:90px 0;
 
 
 
-/* .hero{
-
-background:linear-gradient(rgba(10,35,66,.75),
-rgba(10,35,66,.75)),
-url("https://images.unsplash.com/photo-1562774053-701939374585?w=1600");
-
-background-size:cover;
-
-background-position:center;
-
-background-repeat:no-repeat;
-
-}
-
-.admission-bar{
-
-background:#ffc107;
-
-color:#0b2345;
-
-} */
-
-
-
-
-
-
 /* HERO */
 
 .hero{
@@ -2972,7 +2945,7 @@ FOOTER
 ADMISSION HERO
 ==============================*/
 
-.admission-hero{
+/* .admission-hero{
 
 background:linear-gradient(135deg,#0f172a,#1e3a8a,#22c55e);
 
@@ -3135,5 +3108,5 @@ transform:translateY(-12px);
 transform:translateY(0);
 
 }
-}
+} */
 
