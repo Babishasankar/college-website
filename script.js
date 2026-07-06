@@ -65,3 +65,176 @@ form.addEventListener("submit", function (event) {
     form.reset();
 
 });
+
+
+window.addEventListener("scroll",()=>{
+
+const navbar=document.querySelector(".custom-navbar");
+
+navbar.classList.toggle("scrolled",window.scrollY>50);
+
+});
+
+
+
+
+
+/*========================================
+WHY CHOOSE US ANIMATION
+========================================*/
+
+// Animate Cards on Scroll
+
+const whyCards = document.querySelectorAll(".why-card");
+
+const observer = new IntersectionObserver((entries) => {
+
+    entries.forEach((entry, index) => {
+
+        if (entry.isIntersecting) {
+
+            setTimeout(() => {
+
+                entry.target.classList.add("show-card");
+
+            }, index * 180);
+
+        }
+
+    });
+
+}, {
+
+    threshold: 0.3
+
+});
+
+whyCards.forEach(card => {
+
+    observer.observe(card);
+
+});
+
+
+/*========================================
+COUNT UP ANIMATION
+========================================*/
+
+const stats = document.querySelectorAll(".mini-stat h4");
+
+const speed = 40;
+
+stats.forEach(counter => {
+
+    const target = parseInt(counter.innerText);
+
+    let count = 0;
+
+    const updateCounter = () => {
+
+        if (count < target) {
+
+            count += Math.ceil(target / 80);
+
+            counter.innerText = count + "+";
+
+            setTimeout(updateCounter, speed);
+
+        } else {
+
+            counter.innerText = target + "+";
+
+        }
+
+    };
+
+    updateCounter();
+
+});
+
+
+/*========================================
+FLOATING BACKGROUND
+========================================*/
+
+document.addEventListener("mousemove", function(e){
+
+    const circle = document.querySelector(".circle");
+
+    const square = document.querySelector(".square");
+
+    circle.style.transform =
+    `translate(${e.clientX/80}px,${e.clientY/80}px)`;
+
+    square.style.transform =
+    `translate(${-e.clientX/120}px,${-e.clientY/120}px) rotate(45deg)`;
+
+});
+
+
+
+const cards=document.querySelectorAll(".premium-course");
+
+cards.forEach(card=>{
+
+card.addEventListener("mousemove",(e)=>{
+
+const rect=card.getBoundingClientRect();
+
+const x=e.clientX-rect.left;
+
+const y=e.clientY-rect.top;
+
+const rotateY=((x/rect.width)-0.5)*18;
+
+const rotateX=((y/rect.height)-0.5)*-18;
+
+card.style.transform=
+
+`perspective(1000px)
+rotateX(${rotateX}deg)
+rotateY(${rotateY}deg)
+translateY(-10px)`;
+
+});
+
+card.addEventListener("mouseleave",()=>{
+
+card.style.transform=
+
+"perspective(1000px) rotateX(0) rotateY(0)";
+
+});
+
+});
+
+
+
+
+const topBtn=document.getElementById("topBtn");
+
+window.onscroll=function(){
+
+if(document.documentElement.scrollTop>300){
+
+topBtn.style.display="block";
+
+}else{
+
+topBtn.style.display="none";
+
+}
+
+}
+
+topBtn.onclick=function(){
+
+window.scrollTo({
+
+top:0,
+
+behavior:"smooth"
+
+});
+
+}
